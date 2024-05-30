@@ -7,8 +7,8 @@ Register an interchain account on the provided connection.
 Register an account on the counterparty chain via the
 connection id from the source chain. Connection identifier should be for the source chain
 and the interchain account will be created on the counterparty chain. Callers are expected to
-provide the appropriate application version string via \{version\} flag. Generates a new
-port identifier using the provided owner string, binds to the port identifier and claims
+provide the appropriate application version string via \{version\} flag and the desired ordering
+via the \{ordering\} flag. Generates a new port identifier using the provided owner string, binds to the port identifier and claims
 the associated capability.
 
 ```
@@ -38,6 +38,7 @@ axoned tx interchain-accounts controller register [connection-id] [flags]
       --node string              <host>:<port> to CometBFT rpc interface for this chain (default "tcp://localhost:26657")
       --note string              Note to add a description to the transaction (previously --memo)
       --offline                  Offline mode (does not allow any online functionality)
+      --ordering string          Channel ordering, can be one of: ORDER_ORDERED, ORDER_UNORDERED (default "ORDER_ORDERED")
   -o, --output string            Output format (text|json) (default "json")
   -s, --sequence uint            The sequence number of the signing account (offline mode only)
       --sign-mode string         Choose sign mode (direct|amino-json|direct-aux|textual), this is an advanced feature
